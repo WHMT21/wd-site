@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Pickleball Practice Planner: Drills, Timer and Log | Wicked Dink</title>
+<meta name="description" content="Free pickleball practice planner. Pick a skill, your level and how much time you have, get a drill plan with a built-in timer, and keep a private practice log on your own device.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:title" content="Free Pickleball Practice Planner | Wicked Dink">
+<meta property="og:description" content="Pick a skill and your time. Get a drill plan, a timer and a private practice log. Free.">
+<meta property="og:type" content="website">
+<style>
+:root{--red:#E5262B;--red-d:#bf1a1f;--navy:#12315f;--navy-d:#0b2347;--cream:#FBF5EA;--paper:#ffffff;--ink:#16243d;--mute:#5a6578;--line:#e8dfcb;--ok:#1f7a45}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.display{font-family:Impact,"Haettenschweiler","Arial Narrow Bold","Arial Black",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.6px}
+
+/* brand bar */
+.brandbar{background:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1040px;margin:0 auto;padding:12px 18px}
+.brandbar img.wm{height:52px;width:auto;display:block}
+.shoplink{font-weight:700;font-size:.95rem;color:var(--navy);text-decoration:none;border:2px solid var(--navy);border-radius:999px;padding:7px 16px;white-space:nowrap}
+.shoplink:hover{background:var(--navy);color:#fff}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-d) 100%);color:#fff;overflow:hidden}
+.hero svg.court{position:absolute;right:max(18px,calc((100% - 1040px)/2 + 18px));bottom:28px;width:min(380px,36%);opacity:.3;pointer-events:none}
+@media (max-width:700px){.hero svg.court{width:72%;right:-12%;bottom:-10px;opacity:.16}}
+.hero .in{position:relative;max-width:1040px;margin:0 auto;padding:44px 18px 52px}
+.eyebrow{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:.8rem;letter-spacing:1.4px;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.hero h1{margin:14px 0 10px;font-size:clamp(2.4rem,7vw,4.2rem);line-height:.98}
+.hero h1 em{font-style:normal;color:#ff7a7e}
+.hero p.lead{max-width:560px;font-size:1.12rem;margin:0 0 22px;color:#dbe4f5}
+.cta{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:1.05rem;text-decoration:none;padding:14px 26px;border-radius:12px;box-shadow:0 6px 0 var(--red-d);transition:transform .08s}
+.cta:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--red-d)}
+.perks{display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 0;padding:0;list-style:none;color:#dbe4f5;font-size:.95rem}
+.perks li::before{content:"";display:inline-block;width:9px;height:9px;background:#ff7a7e;border-radius:50%;margin-right:8px}
+
+main{max-width:760px;margin:0 auto;padding:26px 16px 10px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:0 0 20px;box-shadow:0 2px 0 rgba(18,49,95,.04),0 12px 28px -18px rgba(18,49,95,.35)}
+.card h2{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:1.55rem;line-height:1.1;color:var(--navy)}
+.step{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 1rem/1 "Segoe UI",system-ui,sans-serif;letter-spacing:0}
+.step.log{width:auto;border-radius:999px;padding:0 12px;height:30px;font-size:.8rem;letter-spacing:1px;text-transform:uppercase}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;margin-bottom:8px;color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chips span{display:inline-block;padding:9px 16px;border:2px solid #cfd8e6;border-radius:999px;background:#fff;color:var(--navy);font-weight:600;min-height:44px;line-height:1.6;transition:all .12s}
+.chips input:hover+span{border-color:var(--navy)}
+.chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips input:checked+span::before{content:"\2713\00a0"}
+.chips input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 20px;min-height:48px;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red-d);transition:transform .08s}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 var(--red-d)}
+button.alt{background:#fff;color:var(--navy);border:2px solid var(--navy);box-shadow:none}
+button.alt:active{transform:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hidden{display:none}
+
+/* plan */
+.drill{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.drill:first-child{border-top:0;padding-top:4px}
+.num{width:38px;height:38px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.drill h3{margin:0 0 4px;font-size:1.12rem;color:var(--navy);line-height:1.25}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tag{font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.3px}
+.tag.time{background:#eef2f9;color:var(--navy)}
+.s-dink{background:#e4ecf8;color:#12315f}.s-drop{background:#fde6e7;color:#a8151a}.s-serve{background:#fcefd0;color:#7a5200}
+.s-return{background:#dcf1f3;color:#14606b}.s-block{background:#ece4f6;color:#52308a}.s-foot{background:#e0f1e5;color:#1d6a3a}.s-warm{background:#eee;color:#444}
+.drill p{margin:0 0 6px}
+.goal{font-weight:700;color:var(--navy);background:#f3f6fb;border-left:4px solid var(--red);padding:8px 12px;border-radius:0 8px 8px 0}
+
+/* timer */
+.timerbox{text-align:center}
+.ringwrap{position:relative;width:230px;height:230px;margin:2px auto 8px}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringwrap .bg{fill:none;stroke:#e9edf5;stroke-width:9}
+.ringwrap .fg{fill:none;stroke:var(--red);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+#clock{position:absolute;inset:0;display:grid;place-items:center;font-size:3.4rem;color:var(--navy);letter-spacing:1px}
+#segname{font-weight:800;font-size:1.2rem;color:var(--navy)}
+#segnext{color:var(--mute);font-size:.95rem;min-height:1.5em;margin-top:2px}
+
+/* log */
+label.f{display:block;font-weight:600;margin:12px 0 4px;color:var(--navy)}
+select,input[type=number],input[type=text]{font:inherit;padding:11px;border:2px solid #cfd8e6;border-radius:10px;width:100%;max-width:360px;background:#fff;color:var(--ink)}
+select:focus,input:focus{border-color:var(--navy);outline:0}
+.note{font-size:.92rem;color:var(--mute)}
+.hint{margin:-4px 0 8px;font-size:.9rem;color:var(--mute)}
+.ok{color:var(--ok);font-weight:700}
+.spark{display:flex;align-items:center;gap:12px;margin:8px 0;padding:8px 12px;background:#f7f9fc;border-radius:10px;flex-wrap:wrap}
+.spark b{width:140px;flex:none;color:var(--navy)}
+h3.sub{margin:0 0 6px;font-size:1.05rem;color:var(--navy)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--navy);font-size:.82rem;letter-spacing:.8px;text-transform:uppercase}
+
+/* shop strip + footer */
+.shopstrip{display:flex;align-items:center;gap:18px;background:var(--navy);color:#fff;border-radius:18px;padding:20px;margin:0 0 20px}
+.shopstrip img{width:92px;height:auto;flex:none;border-radius:12px;background:var(--cream);padding:8px}
+.shopstrip h2{margin:0 0 4px;font-size:1.4rem;color:#fff}
+.shopstrip p{margin:0 0 10px;color:#dbe4f5}
+.shopstrip a.cta{font-size:.95rem;padding:11px 20px;box-shadow:0 4px 0 var(--red-d)}
+.suggest p{margin:0 0 12px}
+.suggest a.mailbtn{display:inline-block;font-weight:700;text-decoration:none;border-radius:12px;padding:12px 20px;min-height:48px;line-height:24px;background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red-d)}
+.suggest a.mailbtn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--red-d)}
+.suggest .addr{font-weight:700;color:var(--navy);word-break:break-all;user-select:all}
+footer{max-width:760px;margin:0 auto;padding:4px 16px 40px;color:var(--mute);font-size:.9rem}
+@media (max-width:520px){
+  .brandbar img.wm{height:40px}
+  .hero .in{padding:32px 16px 40px}
+  .shopstrip{flex-direction:column;text-align:center}
+  .card{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+
+<div class="brandbar">
+  <img class="wm" src="assets/wordmark.png" alt="Wicked Dink, pickleball apparel, Plymouth MA">
+  <a class="shoplink" href="https://wickeddinkstore.etsy.com" rel="noopener">Shop the tees</a>
+</div>
+
+<section class="hero" aria-labelledby="h-hero">
+  <svg class="court" viewBox="0 0 600 300" aria-hidden="true" focusable="false">
+    <rect x="225" y="10" width="150" height="280" fill="#E5262B" opacity=".55"/>
+    <g fill="none" stroke="#FBF5EA" stroke-width="5">
+      <rect x="10" y="10" width="580" height="280"/>
+      <line x1="300" y1="4" x2="300" y2="296" stroke-width="8"/>
+      <line x1="225" y1="10" x2="225" y2="290"/><line x1="375" y1="10" x2="375" y2="290"/>
+      <line x1="10" y1="150" x2="225" y2="150"/><line x1="375" y1="150" x2="590" y2="150"/>
+    </g>
+  </svg>
+  <div class="in">
+    <span class="eyebrow">Free tool</span>
+    <h1 id="h-hero" class="display">Pickleball<br><em>Practice</em> Planner</h1>
+    <p class="lead">Tell it your skill, your level and how much time you have. It builds the session, runs the clock and keeps your results. No sign-up.</p>
+    <a class="cta" href="#build">Build my plan</a>
+    <ul class="perks">
+      <li>Drills with clear goals</li>
+      <li>Built-in timer</li>
+      <li>Private log on your device</li>
+    </ul>
+  </div>
+</section>
+
+<main>
+  <section class="card" id="build" aria-labelledby="h-plan">
+    <h2 id="h-plan" class="display"><span class="step">1</span>Build today's practice</h2>
+    <fieldset><legend>Skills to work on</legend>
+      <p class="hint">Tap to add or remove. Pick as many as you like.</p>
+      <div class="chips" id="skills"></div></fieldset>
+    <fieldset><legend>Your level</legend>
+      <div class="chips" id="levels"></div></fieldset>
+    <fieldset><legend>Who's practicing</legend>
+      <div class="chips" id="people"></div></fieldset>
+    <fieldset><legend>Time you have</legend>
+      <div class="chips" id="minutes"></div></fieldset>
+    <div class="row">
+      <button id="build-btn" type="button">Build my plan</button>
+      <button id="shuffle" type="button" class="alt hidden">Shuffle drills</button>
+    </div>
+    <p class="note" id="matchcount" role="status"></p>
+    <p class="note" id="planmsg" role="status"></p>
+  </section>
+
+  <section class="card hidden" id="plansec" aria-labelledby="h-drills">
+    <h2 id="h-drills" class="display"><span class="step">2</span>Your plan</h2>
+    <div id="plan"></div>
+  </section>
+
+  <section class="card hidden" id="timersec" aria-labelledby="h-timer">
+    <h2 id="h-timer" class="display"><span class="step">3</span>Timer</h2>
+    <div class="timerbox">
+      <div class="ringwrap">
+        <svg viewBox="0 0 130 130" aria-hidden="true"><circle class="bg" cx="65" cy="65" r="56"/><circle class="fg" id="ring" cx="65" cy="65" r="56" stroke-dasharray="351.86" stroke-dashoffset="0"/></svg>
+        <div id="clock" class="display" aria-live="off">0:00</div>
+      </div>
+      <div id="segname">Ready</div>
+      <div id="segnext"></div>
+      <div class="row" style="justify-content:center;margin-top:14px">
+        <button id="startpause" type="button">Start</button>
+        <button id="skip" type="button" class="alt">Next drill</button>
+        <button id="reset" type="button" class="alt">Reset</button>
+      </div>
+      <p class="note" id="timernote" role="status"></p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-log">
+    <h2 id="h-log" class="display"><span class="step log">Log</span>Practice log</h2>
+    <p class="note" style="margin-top:0">Saved only on this device, in this browser. Nothing is sent anywhere. Clearing your browser data erases it, so use Export if you want a copy.</p>
+    <label class="f" for="lg-skill">What did you work on?</label>
+    <select id="lg-skill"></select>
+    <div class="row" style="align-items:flex-end">
+      <div><label class="f" for="lg-made">Shots made (optional)</label><input id="lg-made" type="number" min="0" max="999" inputmode="numeric" style="max-width:160px"></div>
+      <div><label class="f" for="lg-tries">Out of (optional)</label><input id="lg-tries" type="number" min="1" max="999" inputmode="numeric" style="max-width:160px"></div>
+      <div><label class="f" for="lg-min">Minutes</label><input id="lg-min" type="number" min="1" max="600" inputmode="numeric" style="max-width:120px"></div>
+    </div>
+    <label class="f" for="lg-note">Note (optional)</label>
+    <input id="lg-note" type="text" maxlength="120">
+    <div class="row" style="margin-top:16px">
+      <button id="lg-save" type="button">Save to my log</button>
+      <span id="lg-msg" class="ok" role="status"></span>
+    </div>
+    <div id="progresswrap" style="margin-top:22px"></div>
+    <div id="logwrap" style="margin-top:14px"></div>
+    <div class="row" style="margin-top:14px">
+      <button id="lg-export" type="button" class="alt">Export CSV</button>
+      <button id="lg-clear" type="button" class="alt">Clear log</button>
+    </div>
+  </section>
+
+  <section class="card suggest" aria-labelledby="h-suggest">
+    <h2 id="h-suggest" class="display">Suggest a drill</h2>
+    <p>Got a drill that works for you? Send it in and it might make the list. Tell us the skill, the level, how many players, and how it works.</p>
+    <div class="row">
+      <a class="mailbtn" id="mailbtn" href="mailto:hello@wickeddinkpickleball.com?subject=Drill%20suggestion&amp;body=Skill%3A%0ALevel%20(beginner%2C%20intermediate%20or%20advanced)%3A%0APlayers%20(1%2C%202%20or%204)%3A%0A%0AHow%20the%20drill%20works%3A%0A%0AWhat%20makes%20it%20good%20practice%3A%0A">Email a suggestion</a>
+      <button id="copymail" type="button" class="alt">Copy email address</button>
+    </div>
+    <p class="note" style="margin:12px 0 0">Or write to <span class="addr" id="mailaddr">hello@wickeddinkpickleball.com</span>. This page sends nothing by itself: the button opens your own email app and you press send.</p>
+    <p class="note" id="copynote" role="status" style="margin:6px 0 0"></p>
+  </section>
+
+  <aside class="shopstrip" aria-label="About Wicked Dink">
+    <img src="assets/paddles.png" alt="Wicked Dink crossed paddles and ball" width="92" height="85">
+    <div>
+      <h2 class="display">Look good while you dink</h2>
+      <p>Wicked Dink makes funny pickleball shirts, sweatshirts and gifts in Plymouth, MA. The planner stays free either way.</p>
+      <a class="cta" href="https://wickeddinkstore.etsy.com" rel="noopener">Visit the shop</a>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <p>Practice tips are general guidance for recreational players. Warm up, stay hydrated, and stop if something hurts.</p>
+  <p>&copy; Wicked Dink. This page stores your log only in your own browser and has no ads or trackers.</p>
+</footer>
+
+<script>
+"use strict";
+/* ---------- drill data ---------- */
+var SKILLS = [
+  {id:"dink", name:"Dinks"},
+  {id:"drop", name:"Third-shot drop"},
+  {id:"serve", name:"Serve"},
+  {id:"return", name:"Return"},
+  {id:"block", name:"Volleys and blocks"},
+  {id:"foot", name:"Footwork"}
+];
+var LEVELS = [{id:1,name:"Beginner"},{id:2,name:"Intermediate"},{id:3,name:"Advanced"}];
+var PEOPLE = [{id:1,name:"Just me"},{id:2,name:"Me and a partner"},{id:4,name:"A group of 4"}];
+var MINUTES = [10,15,20,30,45];
+/* lvl = lowest level it suits; min = fewest people needed (1 = can be done alone) */
+var DRILLS = [
+  {s:"dink",lvl:1,min:1,t:"Drop-feed target dinks",how:"Put a towel in the far kitchen as a target. Stand at the kitchen line, drop the ball, let it bounce and dink it cross-court at the towel. Retrieve and repeat, keeping the ball low and soft.",goal:"Goal: 8 of 20 on the towel."},
+  {s:"dink",lvl:1,min:2,t:"Cross-court dink rally",how:"Stand at the kitchen line, each of you on the same side diagonal. Dink back and forth cross-court, keeping every ball low and inside the kitchen. Count your best streak.",goal:"Goal: 15 dinks in a row."},
+  {s:"dink",lvl:1,min:2,t:"Straight-ahead dink rally",how:"Face each other straight across the net and dink back and forth, soft and below net height. Reset the count whenever a ball pops up or goes out.",goal:"Goal: 20 in a row."},
+  {s:"dink",lvl:1,min:1,t:"Solo wall dinks",how:"Tape a line on a wall about 34 inches off the ground (net height). Stand a few feet back and dink the ball so it hits just above the line and drops softly. Catch it or let it bounce once and repeat.",goal:"Goal: 10 clean dinks in a row."},
+  {s:"dink",lvl:2,min:2,t:"Dink and mix it up",how:"Rally at the kitchen, switching between cross-court and straight dinks every few shots. Add a quiet pause: wait for a ball that sits up, then place it deep in the kitchen.",goal:"Goal: 30 shots with no pop-ups."},
+  {s:"dink",lvl:3,min:4,t:"Dink-only points to 11",how:"Play a game where every ball must be a dink until someone pops one up. The player who pops it up loses the point. Rotate partners each game.",goal:"Goal: win by 2."},
+  {s:"drop",lvl:1,min:1,t:"Drop, step in, split",how:"Toss the ball up to yourself at the baseline and hit a soft drop toward the kitchen. Then take two or three steps in and finish with a split step, as if you were moving up behind your shot.",goal:"Goal: 10 reps, set before the ball lands."},
+  {s:"drop",lvl:1,min:2,t:"Baseline drops",how:"One player stands at the kitchen line and feeds a bouncing ball. The other hits from the baseline, aiming a soft arcing drop that lands in the kitchen. Switch after 10.",goal:"Goal: 6 of 10 land in the kitchen."},
+  {s:"drop",lvl:1,min:1,t:"Solo drop targets",how:"Put a towel or hula hoop in the kitchen. Toss the ball up to yourself so it bounces and hit a drop that lands on the target. Use a gentle lift, not a swing.",goal:"Goal: 8 of 20 on target."},
+  {s:"drop",lvl:2,min:2,t:"Drop and approach",how:"Hit a third-shot drop from the baseline, then move up to the kitchen line in two or three steps. Stop with a split step as your partner hits the next ball.",goal:"Goal: 8 of 10 with you set at the line."},
+  {s:"drop",lvl:3,min:4,t:"Drop-first points",how:"Play points to 11 where the serving team must hit a third-shot drop. Receivers try to make it a dink rally. Rotate partners each game.",goal:"Goal: land 70 percent of your drops."},
+  {s:"serve",lvl:1,min:1,t:"Deep serve target",how:"Put a towel or cone near the back of the service box. Serve cross-court, aiming past the middle of the box toward the back line.",goal:"Goal: 12 of 20 in and deep."},
+  {s:"serve",lvl:2,min:1,t:"Serve placement",how:"Alternate serving to the backhand corner, the middle and the forehand corner. Say your target out loud before each serve.",goal:"Goal: 15 of 20 in the box."},
+  {s:"serve",lvl:1,min:1,t:"Pressure serves",how:"Serve until you miss. Start over after each miss and keep your best run. Add a one-breath routine before every serve.",goal:"Goal: 8 in a row."},
+  {s:"return",lvl:1,min:1,t:"Bounce-and-return targets",how:"Stand at the baseline. Toss the ball so it bounces near the service line, then hit a return toward a towel placed near the far baseline. Follow it with two steps in and a split step.",goal:"Goal: 8 of 20 deep."},
+  {s:"return",lvl:1,min:2,t:"Deep returns",how:"Your partner serves. Return deep, past the middle of the court toward the baseline, then walk up to the kitchen line. Switch after 10.",goal:"Goal: 8 of 10 deep."},
+  {s:"return",lvl:2,min:2,t:"Return and run",how:"Return the serve deep and immediately take two steps in and a split step. The goal is to be set before the third shot.",goal:"Goal: 8 of 10 set on time."},
+  {s:"block",lvl:2,min:2,t:"Soft hands blocks",how:"Both at the kitchen line. One hits firm drives at chest height, the other blocks them softly so the ball drops into the kitchen. Grip loosely and let the paddle absorb the pace. Switch after 10.",goal:"Goal: 7 of 10 land soft."},
+  {s:"block",lvl:1,min:1,t:"Wall blocks",how:"Stand about 10 feet from a wall. Hit a firm shot at it, then soften your grip and absorb the ball coming back so it drops in front of you. Reset your paddle up in front after each one.",goal:"Goal: 10 soft blocks in a row."},
+  {s:"block",lvl:1,min:1,t:"Wall volleys",how:"Stand about 6 feet from a wall and volley the ball back with short punches. Keep the paddle up in front of you and your elbows in.",goal:"Goal: 20 in a row."},
+  {s:"block",lvl:3,min:4,t:"Speed-up defense",how:"Two players hit hard speed-ups at the kitchen line, the other side only blocks or resets. Count resets that land in the kitchen.",goal:"Goal: 5 of 8 resets."},
+  {s:"foot",lvl:1,min:1,t:"Ready position and split step",how:"No ball needed. Stand ready with knees bent and paddle up. Do a small hop (split step), then shuffle side to side. Do three sets of 30 seconds with short rests.",goal:"Goal: stay low and balanced."},
+  {s:"foot",lvl:1,min:1,t:"Baseline to kitchen runs",how:"Start at the baseline. Move up in short steps, stop with a split step at the transition zone, then again at the kitchen line. Walk back and repeat.",goal:"Goal: 8 clean trips."},
+  {s:"foot",lvl:2,min:2,t:"Shadow dinks",how:"One player moves side to side along the kitchen line without a ball while the partner points where to go. Stay low and move with side steps, not crossovers.",goal:"Goal: 3 rounds of 30 seconds."},
+  /* added 2026-12-22: at least 4 solo beginner options per skill so Shuffle varies */
+  {s:"dink",lvl:1,min:1,t:"Paddle-ups for touch",how:"Hold the ball and tap it straight up off your paddle face, keeping it at about waist height. Use a soft wrist and small taps. This builds the touch you need for dinks.",goal:"Goal: 30 taps in a row."},
+  {s:"dink",lvl:1,min:1,t:"Backhand wall dinks",how:"Same wall setup as the wall dinks, with the tape line at net height. Hit only backhand dinks. Keep the paddle face open and the ball below the line on the way back.",goal:"Goal: 10 clean backhand dinks in a row."},
+  {s:"drop",lvl:1,min:1,t:"Drops from three spots",how:"Toss and hit soft drops from the baseline: 5 from the left side, 5 from the middle and 5 from the right. Aim each one into the kitchen.",goal:"Goal: 10 of 15 in the kitchen."},
+  {s:"drop",lvl:1,min:1,t:"Slow-motion drop swings",how:"No ball. Take slow, smooth low-to-high swings with a soft finish, feeling the paddle lift. Say 'low, lift, soft' on each swing. Check that your knees bend, not your back.",goal:"Goal: 20 smooth reps."},
+  {s:"serve",lvl:1,min:1,t:"Serve from both sides",how:"Serve 10 from the right side of the court and 10 from the left, always cross-court. Reset your feet and take one breath before each serve.",goal:"Goal: 14 of 20 in the box."},
+  {s:"serve",lvl:1,min:1,t:"Consistent drop-toss",how:"Place a hula hoop or towel at your front foot. Hold the ball at waist height and release it so it lands in the target every time, then hit it. A repeatable release makes a repeatable serve.",goal:"Goal: 15 of 20 land in the target."},
+  {s:"return",lvl:1,min:1,t:"Forehand and backhand returns",how:"Stand at the baseline. Toss the ball so it bounces to your forehand side and hit a deep return. Do 10, then 10 more to your backhand side.",goal:"Goal: 12 of 20 deep."},
+  {s:"return",lvl:1,min:1,t:"Return to the deep third",how:"Put a towel in the deepest third of the far court. Toss, let it bounce, and hit returns at the towel. Aim high over the net and deep.",goal:"Goal: 8 of 20 in the deep third."},
+  {s:"return",lvl:1,min:1,t:"Shadow return and move in",how:"No ball. Start at the baseline, mime a deep return, then take two steps in and a split step. Repeat, thinking 'hit, move, set'.",goal:"Goal: 12 clean reps."},
+  {s:"block",lvl:1,min:1,t:"Self volleys",how:"Use a volley motion to tap the ball up to yourself, keeping the paddle in front of your chest and your elbows in. Use short punches, not swings.",goal:"Goal: 20 in a row."},
+  {s:"block",lvl:1,min:1,t:"Alternating wall volleys",how:"Stand about 6 feet from a wall and volley, switching forehand and backhand on every hit. Keep the paddle up and your feet moving.",goal:"Goal: 20 in a row."},
+  {s:"foot",lvl:1,min:1,t:"Kitchen-line shuffles",how:"Stand at the kitchen line and shuffle with side steps from one sideline to the other, staying low with the paddle up. Do not cross your feet. Rest between trips.",goal:"Goal: 6 trips."},
+  {s:"foot",lvl:1,min:1,t:"Split-step on the count",how:"No ball. Count out loud from 1 to 10 and do a small split-step hop on every count, landing balanced on the balls of your feet. Rest and repeat.",goal:"Goal: 3 rounds of 10."}
+];
+
+/* ---------- small helpers ---------- */
+function $(id){return document.getElementById(id)}
+function el(tag, cls, text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e}
+function skillName(id){for(var i=0;i<SKILLS.length;i++) if(SKILLS[i].id===id) return SKILLS[i].name; return id}
+function fmt(sec){sec=Math.max(0,Math.round(sec)); return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2)}
+
+function chips(containerId, name, items, multi, selected){
+  var c=$(containerId);
+  items.forEach(function(it){
+    var id=(typeof it==="object")?it.id:it, label=(typeof it==="object")?it.name:(it+" min");
+    var l=el("label"), i=document.createElement("input");
+    i.type=multi?"checkbox":"radio"; i.name=name; i.value=id;
+    if(selected && selected.indexOf(id)>=0) i.checked=true;
+    l.appendChild(i); l.appendChild(el("span",null,label)); c.appendChild(l);
+  });
+}
+function picked(name){
+  var out=[], n=document.querySelectorAll('input[name="'+name+'"]');
+  for(var i=0;i<n.length;i++) if(n[i].checked) out.push(n[i].value);
+  return out;
+}
+
+/* ---------- plan builder ---------- */
+var plan=[];   /* {title, how, goal, skill, secs} */
+function shuffleArr(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t} return a}
+
+function currentPicks(){
+  return {skills:picked("skills"), level:parseInt(picked("level")[0]||"1",10),
+          people:parseInt(picked("people")[0]||"1",10), minutes:parseInt(picked("minutes")[0]||"20",10)};
+}
+function poolFor(p){return DRILLS.filter(function(d){return p.skills.indexOf(d.s)>=0 && d.lvl<=p.level && d.min<=p.people})}
+function updateCount(){
+  var p=currentPicks(), c=poolFor(p).length, m=$("matchcount");
+  m.textContent=!p.skills.length?"Pick at least one skill.":c+" drill"+(c===1?"":"s")+" match your picks.";
+}
+function makePlan(p,pool){
+  var warm=Math.min(3, Math.round(p.minutes*0.15)) || 2;
+  var left=p.minutes-warm;
+  var n=left>=36?4:Math.min(3, Math.max(1, Math.floor(left/6)));
+  /* spread picks across the chosen skills first, then fill from the rest */
+  var bySkill={}; shuffleArr(pool).forEach(function(d){(bySkill[d.s]=bySkill[d.s]||[]).push(d)});
+  var chosen=[], keys=shuffleArr(Object.keys(bySkill));
+  while(chosen.length<n){
+    var added=false;
+    for(var k=0;k<keys.length && chosen.length<n;k++){
+      var list=bySkill[keys[k]]; if(list.length){chosen.push(list.shift()); added=true}
+    }
+    if(!added) break;
+  }
+  /* too few drills for this mix: run the same drills again as extra rounds, so no drill runs very long */
+  var base=chosen.length, rounds={};
+  while(chosen.length<n){chosen.push(chosen[chosen.length%base])}
+  var each=Math.floor(left/chosen.length), extra=left-each*chosen.length;
+  var out=[{title:"Warm up",how:"Easy rallying from the baseline, then walk up and do a few soft dinks. Loosen shoulders and wrists. Take it easy on the first few swings.",goal:"",skill:"warm",secs:warm*60}];
+  chosen.forEach(function(d,i){
+    rounds[d.t]=(rounds[d.t]||0)+1;
+    out.push({title:d.t+(rounds[d.t]>1?" (round "+rounds[d.t]+")":""),how:d.how,goal:d.goal,skill:d.s,secs:(each+(i===0?extra:0))*60});
+  });
+  return out;
+}
+var lastKey="";
+/* auto=true: called because a pick changed (no scrolling) */
+function buildPlan(auto){
+  var p=currentPicks(), msg=$("planmsg"); msg.textContent=""; updateCount();
+  if(!p.skills.length){msg.textContent="Pick at least one skill."; return}
+  var pool=poolFor(p);
+  if(!pool.length){msg.textContent="No drills match that mix. Try another level or group size."; return}
+  /* when a Shuffle or change would repeat the last plan, try again a few times */
+  var np, key, tries=0;
+  do{np=makePlan(p,pool); key=np.map(function(x){return x.title}).join("|"); tries++}
+  while(key===lastKey && tries<10 && pool.length>np.length-1);
+  lastKey=key; plan=np;
+  renderPlan(); resetTimer(); $("shuffle").classList.remove("hidden");
+  $("plansec").classList.remove("hidden"); $("timersec").classList.remove("hidden");
+  /* prefill the log with the first real skill and total minutes */
+  $("lg-skill").value=plan[1].skill; $("lg-min").value=p.minutes;
+  if(auto!==true && $("plansec").scrollIntoView) $("plansec").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function renderPlan(){
+  var box=$("plan"); box.textContent="";
+  plan.forEach(function(p,i){
+    var d=el("div","drill");
+    d.appendChild(el("div","num",String(i+1)));
+    var b=el("div");
+    b.appendChild(el("h3",null,p.title));
+    var tags=el("div","tags");
+    tags.appendChild(el("span","tag time",Math.round(p.secs/60)+" min"));
+    tags.appendChild(el("span","tag s-"+p.skill,p.skill==="warm"?"Warm-up":skillName(p.skill)));
+    b.appendChild(tags);
+    b.appendChild(el("p",null,p.how));
+    if(p.goal) b.appendChild(el("p","goal",p.goal));
+    d.appendChild(b); box.appendChild(d);
+  });
+}
+
+/* ---------- timer ---------- */
+var CIRC=351.86;
+var tIdx=0, tLeft=0, tRun=false, tHandle=null, tEnd=0, audio=null;
+function beep(n){
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    for(var i=0;i<n;i++){
+      var o=audio.createOscillator(), g=audio.createGain();
+      o.frequency.value=880; g.gain.value=0.15; o.connect(g); g.connect(audio.destination);
+      var t=audio.currentTime+i*0.25; o.start(t); o.stop(t+0.15);
+    }
+  }catch(e){}
+  if(navigator.vibrate) try{navigator.vibrate(n>1?[150,100,150]:150)}catch(e){}
+}
+function showTimer(){
+  var p=plan[tIdx]; if(!p) return;
+  $("segname").textContent=p.title;
+  $("clock").textContent=fmt(tLeft);
+  var done=1-tLeft/p.secs; if(done<0) done=0; if(done>1) done=1;
+  $("ring").style.strokeDashoffset=String(CIRC*done);
+  $("segnext").textContent=plan[tIdx+1]?("Up next: "+plan[tIdx+1].title):"Last drill";
+}
+function resetTimer(){
+  clearInterval(tHandle); tRun=false; tIdx=0; tLeft=plan.length?plan[0].secs:0;
+  $("startpause").textContent="Start"; $("timernote").textContent=""; showTimer();
+}
+function tick(){
+  tLeft=Math.round((tEnd-Date.now())/1000);
+  if(tLeft<=0){
+    if(tIdx<plan.length-1){tIdx++; tLeft=plan[tIdx].secs; tEnd=Date.now()+tLeft*1000; beep(2)}
+    else{clearInterval(tHandle); tRun=false; tLeft=0; $("startpause").textContent="Start"; beep(3);
+      $("timernote").textContent="Done. Log your session below."; $("clock").textContent="0:00"; $("ring").style.strokeDashoffset="0"; return}
+  }
+  showTimer();
+}
+function startPause(){
+  if(!plan.length) return;
+  if(tRun){clearInterval(tHandle); tRun=false; $("startpause").textContent="Resume"; return}
+  if(tLeft<=0) resetTimer();
+  tEnd=Date.now()+tLeft*1000; tRun=true; $("startpause").textContent="Pause"; $("timernote").textContent="";
+  tHandle=setInterval(tick,250);
+}
+function skip(){
+  if(!plan.length) return;
+  if(tIdx<plan.length-1){tIdx++; tLeft=plan[tIdx].secs; if(tRun) tEnd=Date.now()+tLeft*1000; showTimer()}
+}
+
+/* ---------- practice log (this device only) ---------- */
+var KEY="wd-practice-log-v1";
+function loadLog(){try{var v=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(v)?v:[]}catch(e){return []}}
+function saveLog(a){try{localStorage.setItem(KEY,JSON.stringify(a)); return true}catch(e){return false}}
+function today(){var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+
+function addEntry(){
+  var m=$("lg-msg"); m.textContent="";
+  var made=$("lg-made").value, tries=$("lg-tries").value;
+  var e={d:today(), s:$("lg-skill").value, min:parseInt($("lg-min").value,10)||0,
+         made:made===""?null:parseInt(made,10), tries:tries===""?null:parseInt(tries,10), note:$("lg-note").value.trim().slice(0,120)};
+  if((e.made===null)!==(e.tries===null)){m.className="note"; m.textContent="Fill in both shots made and out of, or leave both empty."; return}
+  if(e.made!==null && e.made>e.tries){m.className="note"; m.textContent="Shots made can't be more than the total."; return}
+  var a=loadLog(); a.push(e);
+  if(!saveLog(a)){m.className="note"; m.textContent="Couldn't save (your browser may block storage)."; return}
+  m.className="ok"; m.textContent="Saved.";
+  $("lg-made").value=""; $("lg-tries").value=""; $("lg-note").value="";
+  renderLog();
+}
+
+function pct(e){return e.tries?Math.round(100*e.made/e.tries):null}
+function renderLog(){
+  var a=loadLog(), pw=$("progresswrap"), lw=$("logwrap"); pw.textContent=""; lw.textContent="";
+  if(!a.length){lw.appendChild(el("p","note","No sessions yet. Your first one will show up here.")); return}
+  /* progress: last 10 scored results per skill, as a bar strip */
+  var any=false;
+  SKILLS.forEach(function(sk){
+    var sc=a.filter(function(e){return e.s===sk.id && pct(e)!==null}).slice(-10);
+    if(!sc.length) return; any=true;
+    var row=el("div","spark"); row.appendChild(el("b",null,sk.name));
+    var ns="http://www.w3.org/2000/svg", svg=document.createElementNS(ns,"svg");
+    svg.setAttribute("width",String(sc.length*16+4)); svg.setAttribute("height","36"); svg.setAttribute("role","img");
+    var avg=Math.round(sc.reduce(function(t,e){return t+pct(e)},0)/sc.length);
+    svg.setAttribute("aria-label",sk.name+": last "+sc.length+" scored results, average "+avg+" percent");
+    sc.forEach(function(e,i){
+      var h=Math.max(2,Math.round(32*pct(e)/100)), r=document.createElementNS(ns,"rect");
+      r.setAttribute("x",String(i*16+2)); r.setAttribute("y",String(34-h)); r.setAttribute("width","12"); r.setAttribute("height",String(h));
+      r.setAttribute("rx","2"); r.setAttribute("fill","#E5262B"); svg.appendChild(r);
+    });
+    row.appendChild(svg); row.appendChild(el("span","note","avg "+avg+"% over last "+sc.length));
+    pw.appendChild(row);
+  });
+  if(any) pw.insertBefore(el("h3","sub","Progress (percent made, newest on the right)"),pw.firstChild);
+  var wrap=el("div","tablewrap"), t=document.createElement("table"), h=document.createElement("tr");
+  ["Date","Skill","Min","Result","Note"].forEach(function(x){h.appendChild(el("th",null,x))}); t.appendChild(h);
+  a.slice(-15).reverse().forEach(function(e){
+    var r=document.createElement("tr"), p=pct(e);
+    [e.d,skillName(e.s),e.min?String(e.min):"",p===null?"":(e.made+"/"+e.tries+" ("+p+"%)"),e.note].forEach(function(x){r.appendChild(el("td",null,x))});
+    t.appendChild(r);
+  });
+  wrap.appendChild(t);
+  lw.appendChild(el("h3","sub","Recent sessions (last 15 of "+a.length+")")); lw.appendChild(wrap);
+}
+function csvCell(v){v=(v===null||v===undefined)?"":String(v); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'}
+function exportCsv(){
+  var a=loadLog(); if(!a.length) return;
+  var lines=["date,skill,minutes,made,tries,note"].concat(a.map(function(e){return [e.d,skillName(e.s),e.min,e.made,e.tries,e.note].map(csvCell).join(",")}));
+  var blob=new Blob([lines.join("\n")],{type:"text/csv"}), u=URL.createObjectURL(blob), l=document.createElement("a");
+  l.href=u; l.download="pickleball-practice-log.csv"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){URL.revokeObjectURL(u)},1000);
+}
+var clearArmed=false;
+function clearLog(){
+  var b=$("lg-clear");
+  if(!clearArmed){clearArmed=true; b.textContent="Tap again to erase everything"; setTimeout(function(){clearArmed=false; b.textContent="Clear log"},4000); return}
+  clearArmed=false; b.textContent="Clear log"; try{localStorage.removeItem(KEY)}catch(e){} renderLog();
+}
+
+/* ---------- start up ---------- */
+chips("skills","skills",SKILLS,true,["dink"]);
+chips("levels","level",LEVELS,false,[1]);
+chips("people","people",PEOPLE,false,[1]);
+chips("minutes","minutes",MINUTES,false,[20]);
+SKILLS.forEach(function(s){var o=el("option",null,s.name); o.value=s.id; $("lg-skill").appendChild(o)});
+$("build-btn").addEventListener("click",function(){buildPlan(false)});
+$("shuffle").addEventListener("click",function(){buildPlan(false)});
+["skills","levels","people","minutes"].forEach(function(id){$(id).addEventListener("change",function(){updateCount(); if(plan.length) buildPlan(true)})});
+updateCount();
+$("startpause").addEventListener("click",startPause);
+$("skip").addEventListener("click",skip);
+$("reset").addEventListener("click",resetTimer);
+$("lg-save").addEventListener("click",addEntry);
+$("lg-export").addEventListener("click",exportCsv);
+$("lg-clear").addEventListener("click",clearLog);
+$("copymail").addEventListener("click",function(){
+  var addr=$("mailaddr").textContent, note=$("copynote");
+  function fallback(){
+    var r=document.createRange(); r.selectNodeContents($("mailaddr"));
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    note.textContent="Address selected. Copy it with your phone's or keyboard's copy command.";
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(addr).then(function(){note.textContent="Copied: "+addr},fallback);
+  }else{fallback()}
+});
+renderLog();
+</script>
+</body>
+</html>
